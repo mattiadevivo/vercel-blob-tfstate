@@ -27,6 +27,9 @@ class BlobStateStore implements StateStore {
         const result = await getBlob(this.statePath(name), {
             access: 'private',
             token: this.token,
+            /* Skip the CDN: put() overwrites the same path, and the CDN can serve the
+               previous version for about a minute, while Terraform must read its own writes. */
+            useCache: false,
         });
 
         if (result === null || result.statusCode !== 200) {
