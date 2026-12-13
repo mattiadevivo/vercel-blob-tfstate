@@ -60,7 +60,7 @@ describe('BlobStateStore', () => {
     });
 
     describe('get', () => {
-        test('should return the state content', async () => {
+        test('should return the state content, bypassing the CDN cache', async () => {
             getMock.mockResolvedValue({
                 statusCode: 200,
                 stream: new Response(state).body,
@@ -73,6 +73,7 @@ describe('BlobStateStore', () => {
             expect(getMock).toHaveBeenCalledWith('tfstate/test/state.json', {
                 access: 'private',
                 token,
+                useCache: false,
             });
         });
 
